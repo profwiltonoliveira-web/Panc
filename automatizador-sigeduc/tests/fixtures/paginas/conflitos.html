@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<!-- Cenário: evidências contraditórias (classe de outra unidade; datas do rótulo x datas pareadas pelo id), campo desabilitado e somente leitura, campo com editor HTML. -->
+<html><head><title>Conflitos</title></head><body>
+<table class="tabelaRelatorioBorda"><tbody>
+<tr><td onclick="toggleLinha(1);"><p><strong>1ª Unidade</strong></p></td></tr>
+<tr class="linha_1"><td><table>
+  <tbody><tr><td><input type="checkbox" class="topSelecionada_1"> De: <span id="formLista:dataA">02/02/2026</span> a <span id="formLista:dataFimA">06/02/2026</span></td></tr></tbody>
+  <tbody><tr class="linha_2"><td><textarea id="formLista:conteudoA"></textarea></td></tr></tbody>
+  <tbody><tr><td><input type="checkbox" class="topSelecionada_1"> De: 09/02/2026 a 13/02/2026 <span id="formLista:dataB" style="display:none">10/02/2026</span><span id="formLista:dataFimB" style="display:none">13/02/2026</span></td></tr></tbody>
+  <tbody><tr><td><textarea id="formLista:conteudoB"></textarea></td></tr></tbody>
+  <tbody><tr><td><input type="checkbox" class="topSelecionada_1"> De: <span id="formLista:dataC">16/02/2026</span> a <span id="formLista:dataFimC">20/02/2026</span></td></tr></tbody>
+  <tbody><tr><td><textarea id="formLista:conteudoC" disabled></textarea></td></tr></tbody>
+  <tbody><tr><td><input type="checkbox" class="topSelecionada_1"> De: <span id="formLista:dataD">23/02/2026</span> a <span id="formLista:dataFimD">27/02/2026</span></td></tr></tbody>
+  <tbody><tr><td><textarea id="formLista:conteudoD" readonly></textarea></td></tr></tbody>
+  <tbody><tr><td><input type="checkbox" class="topSelecionada_1"> De: <span id="formLista:dataE">02/03/2026</span> a <span id="formLista:dataFimE">06/03/2026</span></td></tr></tbody>
+  <tbody><tr><td><textarea id="formLista:conteudoE" style="display:none"></textarea><span id="formLista:conteudoE_parent" class="mceEditor"></span></td></tr></tbody>
+  <tbody><tr><td><input type="checkbox" class="topSelecionada_2"> De: <span id="formLista:dataF">09/03/2026</span> a <span id="formLista:dataFimF">13/03/2026</span></td></tr></tbody>
+  <tbody><tr><td><textarea id="formLista:conteudoF"></textarea></td></tr></tbody>
+</table></td></tr>
+<tr><td onclick="toggleLinha(2);"><p><strong>2ª Unidade</strong></p></td></tr>
+<tr class="linha_2"><td><table>
+  <tbody><tr><td><input type="checkbox" class="topSelecionada_2"> De: <span id="formLista:dataG">04/05/2026</span> a <span id="formLista:dataFimG">08/05/2026</span></td></tr></tbody>
+  <tbody><tr><td><textarea id="formLista:conteudoG"></textarea></td></tr></tbody>
+</table></td></tr>
+</tbody></table>
+</body></html>

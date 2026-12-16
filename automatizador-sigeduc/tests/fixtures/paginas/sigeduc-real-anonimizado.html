@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<!-- Página real do SIGEduc (Cadastrar Conteúdo Ministrado), capturada do navegador e ANONIMIZADA: nome, escola e tokens substituídos. -->
+<html class="background" xmlns="http://www.w3.org/1999/xhtml"><head>
+<meta http-equiv="X-UA-Compatible" content="IE=EmulateIE8">
+<meta http-equiv="Pragma" content="no-cache">
+
+
+<title>SIGEduc - Sistema Integrado de Gestão da Educação</title>
+<link class="component" href="/sigeduc/a4j/s/3_3_3.Finalorg/richfaces/renderkit/html/css/basic_classes.xcss/DATB/eAF7sqpgb-jyGdIAFrMEaw__.jsf" rel="stylesheet" type="text/css"><link class="component" href="/sigeduc/a4j/s/3_3_3.Finalorg/richfaces/renderkit/html/css/extended_classes.xcss/DATB/eAF7sqpgb-jyGdIAFrMEaw__.jsf" rel="stylesheet" type="text/css"><script src="/sigeduc/a4j/g/3_3_3.Finalorg.ajax4jsf.javascript.AjaxScript.jsf" type="text/javascript"></script><script src="/sigeduc/a4j/g/3_3_3.Finalorg.ajax4jsf.javascript.PrototypeScript.jsf" type="text/javascript"></script><script src="/sigeduc/a4j/g/3_3_3.Finalorg/richfaces/renderkit/html/scripts/utils.js.jsf" type="text/javascript"></script><script src="/sigeduc/a4j/g/3_3_3.Finalorg/richfaces/renderkit/html/scripts/browser_info.js.jsf" type="text/javascript"></script><script src="/sigeduc/a4j/g/3_3_3.Finalorg/richfaces/renderkit/html/scripts/modalPanel.js.jsf" type="text/javascript"></script><script src="/sigeduc/a4j/g/3_3_3.Finalorg/richfaces/renderkit/html/scripts/modalPanelBorders.js.jsf" type="text/javascript"></script><link class="component" href="/sigeduc/a4j/s/3_3_3.Finalorg/richfaces/renderkit/html/css/modalPanel.xcss/DATB/eAF7sqpgb-jyGdIAFrMEaw__.jsf" rel="stylesheet" type="text/css"><link class="component" href="/sigeduc/a4j/s/3_3_3.Finalcss/table.xcss/DATB/eAF7sqpgb-jyGdIAFrMEaw__.jsf" rel="stylesheet" type="text/css"><script src="/sigeduc/a4j/g/3_3_3.Finalorg/richfaces/renderkit/html/scripts/available.js.jsf" type="text/javascript"></script><script src="/sigeduc/a4j/g/3_3_3.Finalorg/richfaces/renderkit/html/scripts/jquery/jquery.js.jsf" type="text/javascript"></script><script src="/sigeduc/a4j/g/3_3_3.Finalorg/richfaces/renderkit/html/script/controlUtils.js.jsf" type="text/javascript"></script><script type="text/javascript">window.RICH_FACES_EXTENDED_SKINNING_ON=true;</script><script src="/sigeduc/a4j/g/3_3_3.Finalorg/richfaces/renderkit/html/scripts/skinning.js.jsf" type="text/javascript"></script><link rel="shortcut icon" href="/sigeduc/img/sigaa.ico">
+
+<script type="text/javascript" src="/shared/jsBundles/jawr_loader.js"></script>
+<script type="text/javascript">
+                JAWR.loader.style('/bundles/css/sigaa_base.css', 'all');
+        		JAWR.loader.style('/css/ufrn_print.css', 'print');
+        		JAWR.loader.style('/css/customizacao.css', 'print');
+        		JAWR.loader.script('/bundles/js/sigaa_base.js');
+</script> <link rel="stylesheet" type="text/css" media="all" href="/shared/cssBundles/gzip_1124904533/bundles/css/sigaa_base.css">  <link rel="stylesheet" type="text/css" media="print" href="/shared/cssBundles/gzip_48504048/css/ufrn_print.css">  <script type="text/javascript" src="/shared/jsBundles/gzip_1248293513/bundles/js/sigaa_base.js"> </script> 
+<link rel="stylesheet" type="text/css" media="all" href="/sigeduc/cssBundles/gzip_1405120679/bundles/css/sigaa.css">
+
+<link rel="stylesheet" type="text/css" media="all" href="/sigeduc/cssBundles/gzip_N301692656/public/css/customizacao.css">
+
+<link rel="stylesheet" href="/sigeduc/public/css/select-com-busca.css" media="all">
+<link rel="stylesheet" href="/sigeduc/public/layout/resources/font-awesome.css">
+
+
+
+<style type="text/css">
+#aviso_na_tela{
+
+	 text-align:center;
+	 vertical-align:middle;
+	 border: 1px solid #ccc;
+	 visibility: visible;
+	 height: 100%;
+	 
+	   width:994px;
+
+	 position: fixed;
+	 left: 50%;
+	 top: 0;
+	 margin-left: -497px;
+
+	 background-color: #CCC;
+	 opacity:0.5;
+	 filter:alpha(opacity=30);
+	 display:none;
+	 z-index: 999998;
+}
+
+#loading{
+	padding: 4px;
+	background: #FFF;
+	width: 280px;
+	height: 80px;
+	position: fixed;
+	left: 50%;
+	top: 30%;
+	margin-left: -140px;
+	margin-top: -40px;
+	display:none;
+	border: 1px solid #ccc;
+	z-index: 999999;
+
+}
+</style>
+
+
+<script type="text/javascript">
+			var mensagem;
+			var initMensagem = function() {
+				mensagem = new Mensagem();
+			}
+			YAHOO.util.Event.addListener(window,'load', initMensagem);
+			carregarTimeout();
+			
+			function show_carregando(){
+				document.getElementById("aviso_na_tela").style.display='block';
+				document.getElementById("loading").style.display='block';
+			
+			}
+			
+			
+			function hidde_carregando(){	
+				document.getElementById("aviso_na_tela").style.display='none';
+				document.getElementById("loading").style.display='none';
+			
+			}
+			
+			var fileDownloadTimer;
+			
+			function show_carregando_download() {
+			    show_carregando();
+			
+			    fileDownloadTimer = window.setInterval(function () {
+			        // Verifica se o cookie "fileDownloadToken" existe
+			        if (document.cookie.indexOf("fileDownloadToken=true") != -1) {
+			            hidde_carregando(); // Esconder o loading
+			            window.clearInterval(fileDownloadTimer); // Para o polling
+			            
+			            // Opcional: Remover o cookie no cliente para evitar downloads falsos
+			            document.cookie = "fileDownloadToken=; expires=Thu, 01 Jan 1970 00:00:01 GMT; path=/";
+			        }
+			    }, 1000); // Verifica a cada 1 segundo (1000ms)
+			}
+			
+			function carregarTimeout() {
+				var xhttp = new XMLHttpRequest();
+  				xhttp.open("GET", "/sigeduc/sistemaTimeout", true);
+  				xhttp.send();
+			}
+
+		</script>
+		<script type="text/javascript" src="/sigeduc/javascript/select-policy.js"></script>
+		<script type="text/javascript" src="/sigeduc/javascript/select-lifecycle.js"></script>
+		<script type="text/javascript" src="/sigeduc/javascript/extensao-nao-autorizada.js" defer="defer"></script>
+		<script type="text/javascript" src="/sigeduc/javascript/select-width-ajuste.js"></script>
+		<script type="text/javascript" src="/sigeduc/javascript/select-com-busca.js"></script>
+		<script type="text/javascript" src="/sigeduc/javascript/controle-rolagem-pagina.js"></script>
+		<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+
+
+
+
+<!-- Fim dos imports para abrir chamado -->
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+
+
+	
+<!-- ESSE BLOCO FICA ESCONDIDO, S&#211; APARECE QUANDO SE CHAMA A FUNC JavaScript 'show_carregando()'-->
+	
+	
+	<div id="aviso_na_tela">
+	</div>
+	
+	<div id="loading">
+		<h3>Aguarde, estamos processando as informações...</h3>
+		<br>
+		<img id="img_carregando" src="/sigeduc/img/loader.gif">
+	</div>
+
+	<a id="controle-rolagem-descer" href="#" onclick="return rolarParaFimPagina();" title="Rolar para o fim da página" style="display: block; position: fixed; left: 1023px; top: 15px;">
+	<img src="/sigeduc/img/rolar-para-baixo.gif" alt="Rolar para o fim da página" width="20" height="20" style="width:20px;height:20px;">
+</a>
+<a id="controle-rolagem-subir" href="#" onclick="return rolarParaTopoPagina();" title="Rolar para o topo da página" style="display: none; position: fixed; left: 1023px; bottom: 15px;">
+	<img src="/sigeduc/img/rolar-para-cima.gif" alt="Rolar para o topo da página" width="20" height="20" style="width:20px;height:20px;">
+</a>
+
+
+
+	<div id="container">
+	<div id="cabecalho">
+	<div id="info-sistema">
+	<h1><span>SEC - SIGEduc -</span></h1>
+	<h3>Sistema Integrado de Gestão da Educação</h3>
+
+	
+		<div id="tempoSessao"><small><em>Tempo de Sessão:</em> <span id="spanRelogio" title="Tempo restante para a expiração da sessão.">00:16</span></small></div>
+		<span class="sair-sistema"> <a href="/sigeduc/logar.do?dispatch=logOff">SAIR</a> </span>
+	</div>
+	
+		
+	
+
+    
+
+    
+
+	<div id="painel-usuario">
+	
+		<div id="menu-usuario">
+		<ul>
+		
+			<li class="modulos">
+				<span id="modulos"> <a href="#" id="show-modulos">
+				Módulos </a> </span>
+			</li>
+			
+				
+				
+				
+			
+			<li class="chamado">
+			
+				
+				
+					
+						<a href="" target="popup" onclick="window.open('/sigeduc/geral/chamado/abrirChamado.jsf?tipo=2&amp;sistema=2&amp;idRemetente=000000000&amp;idUsuario=1', 'chamado', 'scrollbars=1,width=830,height=600')">
+							Abrir Chamado</a>
+					
+					
+				
+			
+			</li>
+			
+				
+					<li class="menus">
+						<a href="/sigeduc/verPortalDocente.do">Menu Professor</a>
+					</li>
+				  
+			
+			
+			
+			
+			<li class="dados-pessoais">
+				<a href="#" onclick="window.open('/sigeduc/public/usuario/alterar_dados.jsf','','width=670,height=345, top=100, left=100, scrollbars' )">Alterar senha</a>
+			</li>
+			<li class="ajuda">
+				<a href="https://enova.educacao.ba.gov.br/?page_id=53204" target="_blank">Ajuda </a>
+			</li>
+		</ul>
+		</div>
+
+		<div id="info-usuario">
+
+		<p class="periodo-atual" align="center">
+			Calendário Escolar 
+			<br>
+			<b>2026</b>
+		</p>
+
+		<p class="usuario">
+			<span title="PROFESSOR(A) EXEMPLO">PROFESSOR(A) EXEMPLO</span>
+			
+			
+		</p>
+
+		<p class="unidade">
+			
+			
+				COLEGIO ESTADUAL EXEMPLO...
+			
+		</p>
+
+		</div>
+	
+	<div id="menu-principal"></div>
+	</div>
+	</div>
+	
+	<a href="#conteudo" id="linkTopo"></a>
+	<div id="conteudo">
+
+
+
+
+<script src="/sigeduc/javascript/encoding.js" type="text/javascript"></script>
+
+<script>
+
+
+	function fecharPainelErros() {
+		var iterator = document.evaluate("//div[@id='painel-erros']", document,null, XPathResult.UNORDERED_NODE_ITERATOR_TYPE, null);
+		var thisNode = iterator.iterateNext();
+
+		while (thisNode) {
+			thisNode.style.display = 'none';
+			thisNode = iterator.iterateNext();
+		}
+	}
+</script>
+
+
+
+
+
+
+
+<style>
+
+.orientacoes{
+z-index: 999999;
+border: 1px solid gray;
+
+}
+</style>
+
+
+	
+
+
+
+
+
+
+
+
+
+
+<script type="text/javascript" src="/sigeduc/javascript/correcoes_componentes/correcao_input_calendar_tomahawk.js"></script>
+<script type="text/javascript" src="/sigeduc/javascript/correcoes_componentes/correcao_ajax_richfaces_3_3_3_final.js"></script>
+
+
+	<h2><a href="/sigeduc/verPortalDocente.do">Diário de Classe Digital</a> &gt; Cadastrar Conteúdo Ministrado</h2>
+	<style>
+    .linhaCinza {
+        margin-bottom: 10px; /* Espa&#231;amento ap&#243;s a tr */
+    }
+
+    .subFormulario {
+        margin-right: 10px; /* Espa&#231;amento entre os elementos dentro da td */
+    }
+
+	.formulario th {
+		width: 280px;
+		text-align: right;
+		padding-right: 10px;
+	}
+
+	.formulario td {
+		text-align: left;
+	}
+</style>
+	
+	
+<form id="formLista" name="formLista" method="post" action="/sigeduc/diario_classe/conteudo_ministrado/lista_topicos.jsf" enctype="application/x-www-form-urlencoded">
+<input type="hidden" name="formLista" value="formLista">
+<input type="hidden" name="DOUBLE_CHECK_TOKEN" value="TOKEN-ANONIMIZADO">
+			
+		<div class="descricaoOperacao">
+			
+				Prezado(a) Professor(a),<br><br>
+				Esta tela oferece a funcionalidade de facilitar a replicação do conteúdo que você ministrou em uma turma para outras turmas nas quais você leciona.<br><br>
+				Aqui, você pode registrar o conteúdo ministrado em datas específicas e replicá-lo para turmas que compartilham a mesma carga horária e componente curricular.<br><br>
+				Ao concluir o registro, ao clicar em "Gravar e Replicar", você será redirecionado para a tela de Replicação de Conteúdo Ministrado. Para concluir o processo, basta selecionar as turmas para as quais deseja replicar o conteúdo e clicar em "Confirmar Replicação".<br><br>
+				Além disso, você também tem a opção de simplesmente salvar o conteúdo, sem a replicação. Para isso, basta clicar em "Gravar" no final da página.
+			
+
+		</div>	
+	
+		<table class="formulario" width="70%">
+			<caption>Informações do Componente Curricular</caption>
+			
+				<tbody><tr align="left">
+					<th><b>Escola: </b> </th>
+					<td><span id="formLista:escola">COLEGIO ESTADUAL EXEMPLO</span></td>
+				</tr>
+			
+			<tr>
+				<th><b>Componente Curricular: </b></th>
+				<td>
+					
+						
+							
+							LINGUA PORTUGUESA - Turma: PIINT7T2B (2026.1)
+						
+						
+					
+
+				</td>
+			</tr>
+			
+			<tr>
+				<th><b>Horário: </b></th>
+				<td>
+				<span id="formLista:horario">3I8 5I1245 6I4578</span>
+				
+				</td>
+			</tr>
+		</tbody></table>
+		
+		<br>
+		
+		
+			
+				<table class="tabelaRelatorioBorda" width="100%">
+					
+
+							
+							
+							<tbody><tr style=" margin-bottom: 10px;">
+								<td style="text-transform: uppercase;" align="left" colspan="3" onclick="toggleLinha(1);">
+								<p style="background-color:#d3d3d3;padding-top: 2px;" class="linhaCinza"> <img id="seta_1" src="/sigeduc/img/cima.gif" title="Exibir topicos da 1ª unidade ">
+							<strong>	 1ª Unidade </strong></p><strong>
+								
+							</strong>
+							 </td> 
+							 
+							</tr>
+							
+									<tr class="linha_1" style="display: table-row;">
+										<td align="center" colspan="3">
+							
+								
+<script type="text/javascript" language="Javascript">function dpf(f) {var adp = f.adp;if (adp != null) {for (var i = 0;i < adp.length;i++) {f.removeChild(adp[i]);}}};function apf(f, pvp) {var adp = new Array();f.adp = adp;var i = 0;for (k in pvp) {var p = document.createElement("input");p.type = "hidden";p.name = k;p.value = pvp[k];f.appendChild(p);adp[i++] = p;}};function jsfcljs(f, pvp, t) {apf(f, pvp);var ft = f.target;if (t) {f.target = t;}f.submit();f.target = ft;dpf(f);};</script>
+<a href="#" style="width: 20%; text-align:center; margin-right:2%;" onclick="var a=function(){return selecionarTodas(1);};var b=function(){if(typeof jsfcljs == 'function'){jsfcljs(document.getElementById('formLista'),{'formLista:j_id_jsp_1347077992_7':'formLista:j_id_jsp_1347077992_7'},'');}return false};return (a()==false) ? false : b();">Selecionar Todo(a) 1ª Unidade </a><a href="#" style="width: 20%; text-align:center;" onclick="var a=function(){return desmarcarTodas(1);};var b=function(){if(typeof jsfcljs == 'function'){jsfcljs(document.getElementById('formLista'),{'formLista:j_id_jsp_1347077992_8':'formLista:j_id_jsp_1347077992_8'},'');}return false};return (a()==false) ? false : b();">Desmarcar Todo(a) 1ª Unidade </a>
+								
+							
+								<br>
+
+							<table id="tableDisciplinas" class="listagem" style="width: 90%">
+							
+						<tbody><tr class="linhaCinza">
+							<td class="subFormulario" style="text-align: left;" colspan="6">
+									  <input type="checkbox" name="formLista:j_id_jsp_1347077992_9" class="topSelecionada_1" style="text-align: center;">
+							        
+ 									  
+										
+									 De: <span id="formLista:data">10/02/2026</span>
+                                       a <span id="formLista:dataFim">10/02/2026</span> -       
+							</td>
+							
+							
+						</tr>
+						</tbody><tbody>	
+						
+							<tr>
+									<td style="text-align:left;">
+										<textarea id="formLista:conteudo" name="formLista:conteudo" cols="122" rows="5"></textarea>
+									</td>
+							</tr>
+						</tbody>
+							
+							
+						<tbody><tr class="linhaCinza">
+							<td class="subFormulario" style="text-align: left;" colspan="6">
+									  <input type="checkbox" name="formLista:j_id_jsp_1347077992_9j_id_1" class="topSelecionada_1" style="text-align: center;">
+							        
+ 									  
+										
+									 De: <span id="formLista:dataj_id_1">19/02/2026</span>
+                                       a <span id="formLista:dataFimj_id_1">20/02/2026</span> -       
+							</td>
+							
+							
+						</tr>
+						</tbody><tbody>	
+						
+							<tr>
+									<td style="text-align:left;">
+										<textarea id="formLista:conteudoj_id_1" name="formLista:conteudoj_id_1" cols="122" rows="5"></textarea>
+									</td>
+							</tr>
+						</tbody>
+							
+							
+						<tbody><tr class="linhaCinza">
+							<td class="subFormulario" style="text-align: left;" colspan="6">
+									  <input type="checkbox" name="formLista:j_id_jsp_1347077992_9j_id_2" class="topSelecionada_1" style="text-align: center;">
+							        
+ 									  
+										
+									 De: <span id="formLista:dataj_id_2">24/02/2026</span>
+                                       a <span id="formLista:dataFimj_id_2">27/02/2026</span> -       
+							</td>
+							
+							
+						</tr>
+						</tbody><tbody>	
+						
+							<tr>
+									<td style="text-align:left;">
+										<textarea id="formLista:conteudoj_id_2" name="formLista:conteudoj_id_2" cols="122" rows="5"></textarea>
+									</td>
+							</tr>
+						</tbody>
+							
+							
+						<tbody><tr class="linhaCinza">
+							<td class="subFormulario" style="text-align: left;" colspan="6">
+									  <input type="checkbox" name="formLista:j_id_jsp_1347077992_9j_id_3" class="topSelecionada_1" style="text-align: center;">
+							        
+ 									  
+										
+									 De: <span id="formLista:dataj_id_3">03/03/2026</span>
+                                       a <span id="formLista:dataFimj_id_3">06/03/2026</span> -       
+							</td>
+							
+							
+						</tr>
+						</tbody><tbody>	
+						
+							<tr>
+									<td style="text-align:left;">
+										<textarea id="formLista:conteudoj_id_3" name="formLista:conteudoj_id_3" cols="122" rows="5"></textarea>
+									</td>
+							</tr>
+						</tbody>
+							
+							
+						<tbody><tr class="linhaCinza">
+							<td class="subFormulario" style="text-align: left;" colspan="6">
+									  <input type="checkbox" name="formLista:j_id_jsp_1347077992_9j_id_4" class="topSelecionada_1" style="text-align: center;">
+							        
+ 									  
+										
+									 De: <span id="formLista:dataj_id_4">10/03/2026</span>
+                                       a <span id="formLista:dataFimj_id_4">13/03/2026</span> -       
+							</td>
+							
+							
+						</tr>
+						</tbody><tbody>	
+						
+							<tr>
+									<td style="text-align:left;">
+										<textarea id="formLista:conteudoj_id_4" name="formLista:conteudoj_id_4" cols="122" rows="5"></textarea>
+									</td>
+							</tr>
+						</tbody>
+							
+							
+						<tbody><tr class="linhaCinza">
+							<td class="subFormulario" style="text-align: left;" colspan="6">
+									  <input type="checkbox" name="formLista:j_id_jsp_1347077992_9j_id_5" class="topSelecionada_1" style="text-align: center;">
+							        
+ 									  
+										
+									 De: <span id="formLista:dataj_id_5">17/03/2026</span>
+                                       a <span id="formLista:dataFimj_id_5">20/03/2026</span> -       
+							</td>
+							
+							
+						</tr>
+						</tbody><tbody>	
+						
+							<tr>
+									<td style="text-align:left;">
+										<textarea id="formLista:conteudoj_id_5" name="formLista:conteudoj_id_5" cols="122" rows="5"></textarea>
+									</td>
+							</tr>
+						</tbody>
+							
+							
+						<tbody><tr class="linhaCinza">
+							<td class="subFormulario" style="text-align: left;" colspan="6">
+									  <input type="checkbox" name="formLista:j_id_jsp_1347077992_9j_id_6" class="topSelecionada_1" style="text-align: center;">
+							        
+ 									  
+										
+									 De: <span id="formLista:dataj_id_6">24/03/2026</span>
+                                       a <span id="formLista:dataFimj_id_6">27/03/2026</span> -       
+							</td>
+							
+							
+						</tr>
+						</tbody><tbody>	
+						
+							<tr>
+									<td style="text-align:left;">
+										<textarea id="formLista:conteudoj_id_6" name="formLista:conteudoj_id_6" cols="122" rows="5"></textarea>
+									</td>
+							</tr>
+						</tbody>
+							
+							
+						<tbody><tr class="linhaCinza">
+							<td class="subFormulario" style="text-align: left;" colspan="6">
+									  <input type="checkbox" name="formLista:j_id_jsp_1347077992_9j_id_7" class="topSelecionada_1" style="text-align: center;">
+							        
+ 									  
+										
+									 De: <span id="formLista:dataj_id_7">31/03/2026</span>
+                                       a <span id="formLista:dataFimj_id_7">31/03/2026</span> -       
+							</td>
+							
+							
+						</tr>
+						</tbody><tbody>	
+						
+							<tr>
+									<td style="text-align:left;">
+										<textarea id="formLista:conteudoj_id_7" name="formLista:conteudoj_id_7" cols="122" rows="5"></textarea>
+									</td>
+							</tr>
+						</tbody>
+							
+							
+						<tbody><tr class="linhaCinza">
+							<td class="subFormulario" style="text-align: left;" colspan="6">
+									  <input type="checkbox" name="formLista:j_id_jsp_1347077992_9j_id_8" class="topSelecionada_1" style="text-align: center;">
+							        
+ 									  
+										
+									 De: <span id="formLista:dataj_id_8">07/04/2026</span>
+                                       a <span id="formLista:dataFimj_id_8">10/04/2026</span> -       
+							</td>
+							
+							
+						</tr>
+						</tbody><tbody>	
+						
+							<tr>
+									<td style="text-align:left;">
+										<textarea id="formLista:conteudoj_id_8" name="formLista:conteudoj_id_8" cols="122" rows="5"></textarea>
+									</td>
+							</tr>
+						</tbody>
+							
+							
+						<tbody><tr class="linhaCinza">
+							<td class="subFormulario" style="text-align: left;" colspan="6">
+									  <input type="checkbox" name="formLista:j_id_jsp_1347077992_9j_id_9" class="topSelecionada_1" style="text-align: center;">
+							        
+ 									  
+										
+									 De: <span id="formLista:dataj_id_9">16/04/2026</span>
+                                       a <span id="formLista:dataFimj_id_9">17/04/2026</span> -       
+							</td>
+							
+							
+						</tr>
+						</tbody><tbody>	
+						
+							<tr>
+									<td style="text-align:left;">
+										<textarea id="formLista:conteudoj_id_9" name="formLista:conteudoj_id_9" cols="122" rows="5"></textarea>
+									</td>
+							</tr>
+						</tbody>
+							
+							
+						<tbody><tr class="linhaCinza">
+							<td class="subFormulario" style="text-align: left;" colspan="6">
+									  <input type="checkbox" name="formLista:j_id_jsp_1347077992_9j_id_10" class="topSelecionada_1" style="text-align: center;">
+							        
+ 									  
+										
+									 De: <span id="formLista:dataj_id_10">23/04/2026</span>
+                                       a <span id="formLista:dataFimj_id_10">24/04/2026</span> -       
+							</td>
+							
+							
+						</tr>
+						</tbody><tbody>	
+						
+							<tr>
+									<td style="text-align:left;">
+										<textarea id="formLista:conteudoj_id_10" name="formLista:conteudoj_id_10" cols="122" rows="5"></textarea>
+									</td>
+							</tr>
+						</tbody>
+							
+							
+						<tbody><tr class="linhaCinza">
+							<td class="subFormulario" style="text-align: left;" colspan="6">
+									  <input type="checkbox" name="formLista:j_id_jsp_1347077992_9j_id_11" class="topSelecionada_1" style="text-align: center;">
+							        
+ 									  
+										
+									 De: <span id="formLista:dataj_id_11">30/04/2026</span>
+                                       a <span id="formLista:dataFimj_id_11">30/04/2026</span> -       
+							</td>
+							
+							
+						</tr>
+						</tbody><tbody>	
+						
+							<tr>
+									<td style="text-align:left;">
+										<textarea id="formLista:conteudoj_id_11" name="formLista:conteudoj_id_11" cols="122" rows="5"></textarea>
+									</td>
+							</tr>
+						</tbody>
+							
+							
+						<tbody><tr class="linhaCinza">
+							<td class="subFormulario" style="text-align: left;" colspan="6">
+									  <input type="checkbox" name="formLista:j_id_jsp_1347077992_9j_id_12" class="topSelecionada_1" style="text-align: center;">
+							        
+ 									  
+										
+									 De: <span id="formLista:dataj_id_12">07/05/2026</span>
+                                       a <span id="formLista:dataFimj_id_12">08/05/2026</span> -       
+							</td>
+							
+							
+						</tr>
+						</tbody><tbody>	
+						
+							<tr>
+									<td style="text-align:left;">
+										<textarea id="formLista:conteudoj_id_12" name="formLista:conteudoj_id_12" cols="122" rows="5"></textarea>
+									</td>
+							</tr>
+						</tbody>
+							
+							
+						<tbody><tr class="linhaCinza">
+							<td class="subFormulario" style="text-align: left;" colspan="6">
+									  <input type="checkbox" name="formLista:j_id_jsp_1347077992_9j_id_13" class="topSelecionada_1" style="text-align: center;">
+							        
+ 									  
+										
+									 De: <span id="formLista:dataj_id_13">14/05/2026</span>
+                                       a <span id="formLista:dataFimj_id_13">15/05/2026</span> -       
+							</td>
+							
+							
+						</tr>
+						</tbody><tbody>	
+						
+							<tr>
+									<td style="text-align:left;">
+										<textarea id="formLista:conteudoj_id_13" name="formLista:conteudoj_id_13" cols="122" rows="5"></textarea>
+									</td>
+							</tr>
+						</tbody>
+							
+							
+					</table>
+							</td>
+							</tr>
+
+
+					
+
+							
+							
+							<tr style=" margin-bottom: 10px;">
+								<td style="text-transform: uppercase;" align="left" colspan="3" onclick="toggleLinha(2);">
+								<p style="background-color:#d3d3d3;padding-top: 2px;" class="linhaCinza"> <img id="seta_2" src="/sigeduc/img/baixo.gif" title="Exibir topicos da 2ª unidade ">
+							<strong>	 2ª Unidade </strong></p><strong>
+								
+							</strong>
+							 </td> 
+							 
+							</tr>
+							
+									<tr class="linha_2" style="display: none;">
+										<td align="center" colspan="3">
+							
+								<a href="#" style="width: 20%; text-align:center; margin-right:2%;" onclick="var a=function(){return selecionarTodas(2);};var b=function(){if(typeof jsfcljs == 'function'){jsfcljs(document.getElementById('formLista'),{'formLista:j_id_jsp_1347077992_7j_id_1':'formLista:j_id_jsp_1347077992_7j_id_1'},'');}return false};return (a()==false) ? false : b();">Selecionar Todo(a) 2ª Unidade </a><a href="#" style="width: 20%; text-align:center;" onclick="var a=function(){return desmarcarTodas(2);};var b=function(){if(typeof jsfcljs == 'function'){jsfcljs(document.getElementById('formLista'),{'formLista:j_id_jsp_1347077992_8j_id_1':'formLista:j_id_jsp_1347077992_8j_id_1'},'');}return false};return (a()==false) ? false : b();">Desmarcar Todo(a) 2ª Unidade </a>
+								
+							
+								<br>
+
+							<table id="tableDisciplinas" class="listagem" style="width: 90%">
+							
+						<tbody><tr class="linhaCinza">
+							<td class="subFormulario" style="text-align: left;" colspan="6">
+									  <input type="checkbox" name="formLista:j_id_jsp_1347077992_9j_id_14" class="topSelecionada_2" style="text-align: center;">
+							        
+ 									  
+										
+									 De: <span id="formLista:dataj_id_14">21/05/2026</span>
+                                       a <span id="formLista:dataFimj_id_14">22/05/2026</span> -       
+							</td>
+							
+							
+						</tr>
+						</tbody><tbody>	
+						
+							<tr>
+									<td style="text-align:left;">
+										<textarea id="formLista:conteudoj_id_14" name="formLista:conteudoj_id_14" cols="122" rows="5"></textarea>
+									</td>
+							</tr>
+						</tbody>
+							
+							
+						<tbody><tr class="linhaCinza">
+							<td class="subFormulario" style="text-align: left;" colspan="6">
+									  <input type="checkbox" name="formLista:j_id_jsp_1347077992_9j_id_15" class="topSelecionada_2" style="text-align: center;">
+							        
+ 									  
+										
+									 De: <span id="formLista:dataj_id_15">28/05/2026</span>
+                                       a <span id="formLista:dataFimj_id_15">29/05/2026</span> -       
+							</td>
+							
+							
+						</tr>
+						</tbody><tbody>	
+						
+							<tr>
+									<td style="text-align:left;">
+										<textarea id="formLista:conteudoj_id_15" name="formLista:conteudoj_id_15" cols="122" rows="5"></textarea>
+									</td>
+							</tr>
+						</tbody>
+							
+							
+						<tbody><tr class="linhaCinza">
+							<td class="subFormulario" style="text-align: left;" colspan="6">
+									  <input type="checkbox" name="formLista:j_id_jsp_1347077992_9j_id_16" class="topSelecionada_2" style="text-align: center;">
+							        
+ 									  
+										
+									 De: <span id="formLista:dataj_id_16">11/06/2026</span>
+                                       a <span id="formLista:dataFimj_id_16">12/06/2026</span> -       
+							</td>
+							
+							
+						</tr>
+						</tbody><tbody>	
+						
+							<tr>
+									<td style="text-align:left;">
+										<textarea id="formLista:conteudoj_id_16" name="formLista:conteudoj_id_16" cols="122" rows="5"></textarea>
+									</td>
+							</tr>
+						</tbody>
+							
+							
+						<tbody><tr class="linhaCinza">
+							<td class="subFormulario" style="text-align: left;" colspan="6">
+									  <input type="checkbox" name="formLista:j_id_jsp_1347077992_9j_id_17" class="topSelecionada_2" style="text-align: center;">
+							        
+ 									  
+										
+									 De: <span id="formLista:dataj_id_17">18/06/2026</span>
+                                       a <span id="formLista:dataFimj_id_17">19/06/2026</span> -       
+							</td>
+							
+							
+						</tr>
+						</tbody><tbody>	
+						
+							<tr>
+									<td style="text-align:left;">
+										<textarea id="formLista:conteudoj_id_17" name="formLista:conteudoj_id_17" cols="122" rows="5"></textarea>
+									</td>
+							</tr>
+						</tbody>
+							
+							
+						<tbody><tr class="linhaCinza">
+							<td class="subFormulario" style="text-align: left;" colspan="6">
+									  <input type="checkbox" name="formLista:j_id_jsp_1347077992_9j_id_18" class="topSelecionada_2" style="text-align: center;">
+							        
+ 									  
+										
+									 De: <span id="formLista:dataj_id_18">09/07/2026</span>
+                                       a <span id="formLista:dataFimj_id_18">10/07/2026</span> -       
+							</td>
+							
+							
+						</tr>
+						</tbody><tbody>	
+						
+							<tr>
+									<td style="text-align:left;">
+										<textarea id="formLista:conteudoj_id_18" name="formLista:conteudoj_id_18" cols="122" rows="5"></textarea>
+									</td>
+							</tr>
+						</tbody>
+							
+							
+						<tbody><tr class="linhaCinza">
+							<td class="subFormulario" style="text-align: left;" colspan="6">
+									  <input type="checkbox" name="formLista:j_id_jsp_1347077992_9j_id_19" class="topSelecionada_2" style="text-align: center;">
+							        
+ 									  
+										
+									 De: <span id="formLista:dataj_id_19">16/07/2026</span>
+                                       a <span id="formLista:dataFimj_id_19">17/07/2026</span> -       
+							</td>
+							
+							
+						</tr>
+						</tbody><tbody>	
+						
+							<tr>
+									<td style="text-align:left;">
+										<textarea id="formLista:conteudoj_id_19" name="formLista:conteudoj_id_19" cols="122" rows="5"></textarea>
+									</td>
+							</tr>
+						</tbody>
+							
+							
+						<tbody><tr class="linhaCinza">
+							<td class="subFormulario" style="text-align: left;" colspan="6">
+									  <input type="checkbox" name="formLista:j_id_jsp_1347077992_9j_id_20" class="topSelecionada_2" style="text-align: center;">
+							        
+ 									  
+										
+									 De: <span id="formLista:dataj_id_20">23/07/2026</span>
+                                       a <span id="formLista:dataFimj_id_20">24/07/2026</span> -       
+							</td>
+							
+							
+						</tr>
+						</tbody><tbody>	
+						
+							<tr>
+									<td style="text-align:left;">
+										<textarea id="formLista:conteudoj_id_20" name="formLista:conteudoj_id_20" cols="122" rows="5"></textarea>
+									</td>
+							</tr>
+						</tbody>
+							
+							
+						<tbody><tr class="linhaCinza">
+							<td class="subFormulario" style="text-align: left;" colspan="6">
+									  <input type="checkbox" name="formLista:j_id_jsp_1347077992_9j_id_21" class="topSelecionada_2" style="text-align: center;">
+							        
+ 									  
+										
+									 De: <span id="formLista:dataj_id_21">30/07/2026</span>
+                                       a <span id="formLista:dataFimj_id_21">31/07/2026</span> -       
+							</td>
+							
+							
+						</tr>
+						</tbody><tbody>	
+						
+							<tr>
+									<td style="text-align:left;">
+										<textarea id="formLista:conteudoj_id_21" name="formLista:conteudoj_id_21" cols="122" rows="5"></textarea>
+									</td>
+							</tr>
+						</tbody>
+							
+							
+						<tbody><tr class="linhaCinza">
+							<td class="subFormulario" style="text-align: left;" colspan="6">
+									  <input type="checkbox" name="formLista:j_id_jsp_1347077992_9j_id_22" class="topSelecionada_2" style="text-align: center;">
+							        
+ 									  
+										
+									 De: <span id="formLista:dataj_id_22">06/08/2026</span>
+                                       a <span id="formLista:dataFimj_id_22">07/08/2026</span> -       
+							</td>
+							
+							
+						</tr>
+						</tbody><tbody>	
+						
+							<tr>
+									<td style="text-align:left;">
+										<textarea id="formLista:conteudoj_id_22" name="formLista:conteudoj_id_22" cols="122" rows="5"></textarea>
+									</td>
+							</tr>
+						</tbody>
+							
+							
+						<tbody><tr class="linhaCinza">
+							<td class="subFormulario" style="text-align: left;" colspan="6">
+									  <input type="checkbox" name="formLista:j_id_jsp_1347077992_9j_id_23" class="topSelecionada_2" style="text-align: center;">
+							        
+ 									  
+										
+									 De: <span id="formLista:dataj_id_23">13/08/2026</span>
+                                       a <span id="formLista:dataFimj_id_23">14/08/2026</span> -       
+							</td>
+							
+							
+						</tr>
+						</tbody><tbody>	
+						
+							<tr>
+									<td style="text-align:left;">
+										<textarea id="formLista:conteudoj_id_23" name="formLista:conteudoj_id_23" cols="122" rows="5"></textarea>
+									</td>
+							</tr>
+						</tbody>
+							
+							
+						<tbody><tr class="linhaCinza">
+							<td class="subFormulario" style="text-align: left;" colspan="6">
+									  <input type="checkbox" name="formLista:j_id_jsp_1347077992_9j_id_24" class="topSelecionada_2" style="text-align: center;">
+							        
+ 									  
+										
+									 De: <span id="formLista:dataj_id_24">20/08/2026</span>
+                                       a <span id="formLista:dataFimj_id_24">21/08/2026</span> -       
+							</td>
+							
+							
+						</tr>
+						</tbody><tbody>	
+						
+							<tr>
+									<td style="text-align:left;">
+										<textarea id="formLista:conteudoj_id_24" name="formLista:conteudoj_id_24" cols="122" rows="5"></textarea>
+									</td>
+							</tr>
+						</tbody>
+							
+							
+						<tbody><tr class="linhaCinza">
+							<td class="subFormulario" style="text-align: left;" colspan="6">
+									  <input type="checkbox" name="formLista:j_id_jsp_1347077992_9j_id_25" class="topSelecionada_2" style="text-align: center;">
+							        
+ 									  
+										
+									 De: <span id="formLista:dataj_id_25">27/08/2026</span>
+                                       a <span id="formLista:dataFimj_id_25">28/08/2026</span> -       
+							</td>
+							
+							
+						</tr>
+						</tbody><tbody>	
+						
+							<tr>
+									<td style="text-align:left;">
+										<textarea id="formLista:conteudoj_id_25" name="formLista:conteudoj_id_25" cols="122" rows="5"></textarea>
+									</td>
+							</tr>
+						</tbody>
+							
+							
+					</table>
+							</td>
+							</tr>
+
+
+					
+
+							
+							
+							<tr style=" margin-bottom: 10px;">
+								<td style="text-transform: uppercase;" align="left" colspan="3" onclick="toggleLinha(3);">
+								<p style="background-color:#d3d3d3;padding-top: 2px;" class="linhaCinza"> <img id="seta_3" src="/sigeduc/img/baixo.gif" title="Exibir topicos da 3ª unidade ">
+							<strong>	 3ª Unidade </strong></p><strong>
+								
+							</strong>
+							 </td> 
+							 
+							</tr>
+							
+									<tr class="linha_3" style="display: none;">
+										<td align="center" colspan="3">
+							
+								<a href="#" style="width: 20%; text-align:center; margin-right:2%;" onclick="var a=function(){return selecionarTodas(3);};var b=function(){if(typeof jsfcljs == 'function'){jsfcljs(document.getElementById('formLista'),{'formLista:j_id_jsp_1347077992_7j_id_2':'formLista:j_id_jsp_1347077992_7j_id_2'},'');}return false};return (a()==false) ? false : b();">Selecionar Todo(a) 3ª Unidade </a><a href="#" style="width: 20%; text-align:center;" onclick="var a=function(){return desmarcarTodas(3);};var b=function(){if(typeof jsfcljs == 'function'){jsfcljs(document.getElementById('formLista'),{'formLista:j_id_jsp_1347077992_8j_id_2':'formLista:j_id_jsp_1347077992_8j_id_2'},'');}return false};return (a()==false) ? false : b();">Desmarcar Todo(a) 3ª Unidade </a>
+								
+							
+								<br>
+
+							<table id="tableDisciplinas" class="listagem" style="width: 90%">
+							
+						<tbody><tr class="linhaCinza">
+							<td class="subFormulario" style="text-align: left;" colspan="6">
+									  <input type="checkbox" name="formLista:j_id_jsp_1347077992_9j_id_26" class="topSelecionada_3" style="text-align: center;">
+							        
+ 									  
+										
+									 De: <span id="formLista:dataj_id_26">03/09/2026</span>
+                                       a <span id="formLista:dataFimj_id_26">04/09/2026</span> -       
+							</td>
+							
+							
+						</tr>
+						</tbody><tbody>	
+						
+							<tr>
+									<td style="text-align:left;">
+										<textarea id="formLista:conteudoj_id_26" name="formLista:conteudoj_id_26" cols="122" rows="5"></textarea>
+									</td>
+							</tr>
+						</tbody>
+							
+							
+						<tbody><tr class="linhaCinza">
+							<td class="subFormulario" style="text-align: left;" colspan="6">
+									  <input type="checkbox" name="formLista:j_id_jsp_1347077992_9j_id_27" class="topSelecionada_3" style="text-align: center;">
+							        
+ 									  
+										
+									 De: <span id="formLista:dataj_id_27">10/09/2026</span>
+                                       a <span id="formLista:dataFimj_id_27">11/09/2026</span> -       
+							</td>
+							
+							
+						</tr>
+						</tbody><tbody>	
+						
+							<tr>
+									<td style="text-align:left;">
+										<textarea id="formLista:conteudoj_id_27" name="formLista:conteudoj_id_27" cols="122" rows="5"></textarea>
+									</td>
+							</tr>
+						</tbody>
+							
+							
+						<tbody><tr class="linhaCinza">
+							<td class="subFormulario" style="text-align: left;" colspan="6">
+									  <input type="checkbox" name="formLista:j_id_jsp_1347077992_9j_id_28" class="topSelecionada_3" style="text-align: center;">
+							        
+ 									  
+										
+									 De: <span id="formLista:dataj_id_28">17/09/2026</span>
+                                       a <span id="formLista:dataFimj_id_28">18/09/2026</span> -       
+							</td>
+							
+							
+						</tr>
+						</tbody><tbody>	
+						
+							<tr>
+									<td style="text-align:left;">
+										<textarea id="formLista:conteudoj_id_28" name="formLista:conteudoj_id_28" cols="122" rows="5"></textarea>
+									</td>
+							</tr>
+						</tbody>
+							
+							
+						<tbody><tr class="linhaCinza">
+							<td class="subFormulario" style="text-align: left;" colspan="6">
+									  <input type="checkbox" name="formLista:j_id_jsp_1347077992_9j_id_29" class="topSelecionada_3" style="text-align: center;">
+							        
+ 									  
+										
+									 De: <span id="formLista:dataj_id_29">24/09/2026</span>
+                                       a <span id="formLista:dataFimj_id_29">25/09/2026</span> -       
+							</td>
+							
+							
+						</tr>
+						</tbody><tbody>	
+						
+							<tr>
+									<td style="text-align:left;">
+										<textarea id="formLista:conteudoj_id_29" name="formLista:conteudoj_id_29" cols="122" rows="5"></textarea>
+									</td>
+							</tr>
+						</tbody>
+							
+							
+						<tbody><tr class="linhaCinza">
+							<td class="subFormulario" style="text-align: left;" colspan="6">
+									  <input type="checkbox" name="formLista:j_id_jsp_1347077992_9j_id_30" class="topSelecionada_3" style="text-align: center;">
+							        
+ 									  
+										
+									 De: <span id="formLista:dataj_id_30">01/10/2026</span>
+                                       a <span id="formLista:dataFimj_id_30">02/10/2026</span> -       
+							</td>
+							
+							
+						</tr>
+						</tbody><tbody>	
+						
+							<tr>
+									<td style="text-align:left;">
+										<textarea id="formLista:conteudoj_id_30" name="formLista:conteudoj_id_30" cols="122" rows="5"></textarea>
+									</td>
+							</tr>
+						</tbody>
+							
+							
+						<tbody><tr class="linhaCinza">
+							<td class="subFormulario" style="text-align: left;" colspan="6">
+									  <input type="checkbox" name="formLista:j_id_jsp_1347077992_9j_id_31" class="topSelecionada_3" style="text-align: center;">
+							        
+ 									  
+										
+									 De: <span id="formLista:dataj_id_31">08/10/2026</span>
+                                       a <span id="formLista:dataFimj_id_31">09/10/2026</span> -       
+							</td>
+							
+							
+						</tr>
+						</tbody><tbody>	
+						
+							<tr>
+									<td style="text-align:left;">
+										<textarea id="formLista:conteudoj_id_31" name="formLista:conteudoj_id_31" cols="122" rows="5"></textarea>
+									</td>
+							</tr>
+						</tbody>
+							
+							
+						<tbody><tr class="linhaCinza">
+							<td class="subFormulario" style="text-align: left;" colspan="6">
+									  <input type="checkbox" name="formLista:j_id_jsp_1347077992_9j_id_32" class="topSelecionada_3" style="text-align: center;">
+							        
+ 									  
+										
+									 De: <span id="formLista:dataj_id_32">16/10/2026</span>
+                                       a <span id="formLista:dataFimj_id_32">16/10/2026</span> -       
+							</td>
+							
+							
+						</tr>
+						</tbody><tbody>	
+						
+							<tr>
+									<td style="text-align:left;">
+										<textarea id="formLista:conteudoj_id_32" name="formLista:conteudoj_id_32" cols="122" rows="5"></textarea>
+									</td>
+							</tr>
+						</tbody>
+							
+							
+						<tbody><tr class="linhaCinza">
+							<td class="subFormulario" style="text-align: left;" colspan="6">
+									  <input type="checkbox" name="formLista:j_id_jsp_1347077992_9j_id_33" class="topSelecionada_3" style="text-align: center;">
+							        
+ 									  
+										
+									 De: <span id="formLista:dataj_id_33">22/10/2026</span>
+                                       a <span id="formLista:dataFimj_id_33">23/10/2026</span> -       
+							</td>
+							
+							
+						</tr>
+						</tbody><tbody>	
+						
+							<tr>
+									<td style="text-align:left;">
+										<textarea id="formLista:conteudoj_id_33" name="formLista:conteudoj_id_33" cols="122" rows="5"></textarea>
+									</td>
+							</tr>
+						</tbody>
+							
+							
+						<tbody><tr class="linhaCinza">
+							<td class="subFormulario" style="text-align: left;" colspan="6">
+									  <input type="checkbox" name="formLista:j_id_jsp_1347077992_9j_id_34" class="topSelecionada_3" style="text-align: center;">
+							        
+ 									  
+										
+									 De: <span id="formLista:dataj_id_34">29/10/2026</span>
+                                       a <span id="formLista:dataFimj_id_34">29/10/2026</span> -       
+							</td>
+							
+							
+						</tr>
+						</tbody><tbody>	
+						
+							<tr>
+									<td style="text-align:left;">
+										<textarea id="formLista:conteudoj_id_34" name="formLista:conteudoj_id_34" cols="122" rows="5"></textarea>
+									</td>
+							</tr>
+						</tbody>
+							
+							
+						<tbody><tr class="linhaCinza">
+							<td class="subFormulario" style="text-align: left;" colspan="6">
+									  <input type="checkbox" name="formLista:j_id_jsp_1347077992_9j_id_35" class="topSelecionada_3" style="text-align: center;">
+							        
+ 									  
+										
+									 De: <span id="formLista:dataj_id_35">05/11/2026</span>
+                                       a <span id="formLista:dataFimj_id_35">06/11/2026</span> -       
+							</td>
+							
+							
+						</tr>
+						</tbody><tbody>	
+						
+							<tr>
+									<td style="text-align:left;">
+										<textarea id="formLista:conteudoj_id_35" name="formLista:conteudoj_id_35" cols="122" rows="5"></textarea>
+									</td>
+							</tr>
+						</tbody>
+							
+							
+						<tbody><tr class="linhaCinza">
+							<td class="subFormulario" style="text-align: left;" colspan="6">
+									  <input type="checkbox" name="formLista:j_id_jsp_1347077992_9j_id_36" class="topSelecionada_3" style="text-align: center;">
+							        
+ 									  
+										
+									 De: <span id="formLista:dataj_id_36">12/11/2026</span>
+                                       a <span id="formLista:dataFimj_id_36">13/11/2026</span> -       
+							</td>
+							
+							
+						</tr>
+						</tbody><tbody>	
+						
+							<tr>
+									<td style="text-align:left;">
+										<textarea id="formLista:conteudoj_id_36" name="formLista:conteudoj_id_36" cols="122" rows="5"></textarea>
+									</td>
+							</tr>
+						</tbody>
+							
+							
+						<tbody><tr class="linhaCinza">
+							<td class="subFormulario" style="text-align: left;" colspan="6">
+									  <input type="checkbox" name="formLista:j_id_jsp_1347077992_9j_id_37" class="topSelecionada_3" style="text-align: center;">
+							        
+ 									  
+										
+									 De: <span id="formLista:dataj_id_37">19/11/2026</span>
+                                       a <span id="formLista:dataFimj_id_37">19/11/2026</span> -       
+							</td>
+							
+							
+						</tr>
+						</tbody><tbody>	
+						
+							<tr>
+									<td style="text-align:left;">
+										<textarea id="formLista:conteudoj_id_37" name="formLista:conteudoj_id_37" cols="122" rows="5"></textarea>
+									</td>
+							</tr>
+						</tbody>
+							
+							
+						<tbody><tr class="linhaCinza">
+							<td class="subFormulario" style="text-align: left;" colspan="6">
+									  <input type="checkbox" name="formLista:j_id_jsp_1347077992_9j_id_38" class="topSelecionada_3" style="text-align: center;">
+							        
+ 									  
+										
+									 De: <span id="formLista:dataj_id_38">26/11/2026</span>
+                                       a <span id="formLista:dataFimj_id_38">27/11/2026</span> -       
+							</td>
+							
+							
+						</tr>
+						</tbody><tbody>	
+						
+							<tr>
+									<td style="text-align:left;">
+										<textarea id="formLista:conteudoj_id_38" name="formLista:conteudoj_id_38" cols="122" rows="5"></textarea>
+									</td>
+							</tr>
+						</tbody>
+							
+							
+						<tbody><tr class="linhaCinza">
+							<td class="subFormulario" style="text-align: left;" colspan="6">
+									  <input type="checkbox" name="formLista:j_id_jsp_1347077992_9j_id_39" class="topSelecionada_3" style="text-align: center;">
+							        
+ 									  
+										
+									 De: <span id="formLista:dataj_id_39">03/12/2026</span>
+                                       a <span id="formLista:dataFimj_id_39">04/12/2026</span> -       
+							</td>
+							
+							
+						</tr>
+						</tbody><tbody>	
+						
+							<tr>
+									<td style="text-align:left;">
+										<textarea id="formLista:conteudoj_id_39" name="formLista:conteudoj_id_39" cols="122" rows="5"></textarea>
+									</td>
+							</tr>
+						</tbody>
+							
+							
+						<tbody><tr class="linhaCinza">
+							<td class="subFormulario" style="text-align: left;" colspan="6">
+									  <input type="checkbox" name="formLista:j_id_jsp_1347077992_9j_id_40" class="topSelecionada_3" style="text-align: center;">
+							        
+ 									  
+										
+									 De: <span id="formLista:dataj_id_40">10/12/2026</span>
+                                       a <span id="formLista:dataFimj_id_40">11/12/2026</span> -       
+							</td>
+							
+							
+						</tr>
+						</tbody><tbody>	
+						
+							<tr>
+									<td style="text-align:left;">
+										<textarea id="formLista:conteudoj_id_40" name="formLista:conteudoj_id_40" cols="122" rows="5"></textarea>
+									</td>
+							</tr>
+						</tbody>
+							
+							
+					</table>
+							</td>
+							</tr>
+
+
+					
+				</tbody></table>
+				
+				
+					<table class="formulario" width="100%">
+						<tfoot>
+							<tr>
+								<td>
+									<input id="formLista:btnGravarr" type="submit" name="formLista:btnGravarr" value="Gravar" onclick="show_carregando();"><input id="formLista:btnReplicar" type="submit" name="formLista:btnReplicar" value="Gravar e Replicar" onclick="show_carregando();"><input id="formLista:btnRelatorior" type="submit" name="formLista:btnRelatorior" value="Gerar Relatório" onclick="show_carregando();"><input id="formLista:btnCancelarr" type="submit" name="formLista:btnCancelarr" value="Cancelar" onclick="return confirm('Deseja cancelar a operação? Todos os dados digitados não salvos serão perdidos!');">
+									
+									
+									
+									
+								</td>
+							</tr>
+						</tfoot>
+					</table>
+			   
+			
+			
+		
+		
+		<div id="formLista:modalTopicosAntigos" style="display: none;"><input autocomplete="off" id="formLista:modalTopicosAntigosOpenedState" name="formLista:modalTopicosAntigosOpenedState" type="hidden"><div class="rich-modalpanel " id="formLista:modalTopicosAntigosContainer" style="position: absolute; display: none; z-index: 100; background-color: inherit;"><div class="rich-mpnl-mask-div-opaque rich-mpnl-mask-div" id="formLista:modalTopicosAntigosDiv" style="z-index: -1;"><button class="rich-mpnl-button" id="formLista:modalTopicosAntigosFirstHref"></button></div><div class="rich-mpnl-panel"><div class="rich-mp-container" id="formLista:modalTopicosAntigosCDiv" style="position: absolute; left: 0px; top: 0px; z-index: 9;"><div class="rich-mpnl-shadow" id="formLista:modalTopicosAntigosShadowDiv"></div><div class=" rich-mpnl-content" id="formLista:modalTopicosAntigosContentDiv"><div class="rich-mpnl-text rich-mpnl-controls "><img id="formLista:hideLink" src="/sigeduc/img/close.png"><script type="text/javascript">Richfaces.componentControl.attachAvailable('#formLista\\:hideLink','onclick','#formLista\\:modalTopicosAntigos','hide')</script></div><table border="0" cellpadding="0" cellspacing="0" class="rich-mp-content-table" id="formLista:modalTopicosAntigosContentTable" style="width: 750px;height: 250px;"><tbody><tr style="height: 1%;"><td class="rich-mpnl-header-cell"><div class="rich-mpnl-text rich-mpnl-header " id="formLista:modalTopicosAntigosHeader" style="white-space: nowrap; cursor: move;">Tópicos em Horários Antigos</div></td></tr><tr style="height: 99%"><td class="rich-mpnl-body" valign="top">
+			<div class="scroll_div">		
+				
+					
+				
+				
+					
+				
+				
+				<span id="formLista:viewPanel"><table class="rich-table listagem" id="formLista:tabelaConteudosAntigos" border="0" cellpadding="0" cellspacing="0"><caption class="rich-table-caption ">Conteúdos Ministrados</caption><colgroup span="3"></colgroup><thead class="rich-table-thead"><tr class="rich-table-subheader "><th class="rich-table-subheadercell  " scope="col" id="formLista:tabelaConteudosAntigos:j_id_jsp_1347077992_30header"><div id="formLista:tabelaConteudosAntigos:j_id_jsp_1347077992_30header:sortDiv">Data</div></th><th class="rich-table-subheadercell  " scope="col" id="formLista:tabelaConteudosAntigos:j_id_jsp_1347077992_33header"><div id="formLista:tabelaConteudosAntigos:j_id_jsp_1347077992_33header:sortDiv">Conteúdo</div></th><th class="rich-table-subheadercell  " scope="col" id="formLista:tabelaConteudosAntigos:j_id_jsp_1347077992_36header"><div id="formLista:tabelaConteudosAntigos:j_id_jsp_1347077992_36header:sortDiv"></div></th></tr></thead><tbody id="formLista:tabelaConteudosAntigos:tb"></tbody></table></span>
+			</div>
+		</td></tr></tbody></table></div></div></div><div class="rich-mpnl-mask-div rich-mpnl-mask-div-transparent" id="formLista:modalTopicosAntigosCursorDiv" style="z-index: -200;"><button class="rich-mpnl-button" id="formLista:modalTopicosAntigosLastHref"></button></div><script type="text/javascript">new ModalPanel('formLista:modalTopicosAntigos',
+				{
+					width: 750,
+					height: 250,
+
+					minWidth: 500,
+					minHeight: 130,
+
+					resizeable: false,
+					moveable: true,
+
+					left: "auto",
+					top: "auto",
+
+					zindex: 100,onresize: '',onmove: '',onshow: '',onhide: '',onbeforeshow: '',onbeforehide: '',
+					domElementAttachment: "",				
+					keepVisualState: false,
+					showWhenRendered: false,
+					selectBehavior: "disable",
+
+					autosized: true,
+					overlapEmbedObjects: false});</script></div><script type="text/javascript"></script></div><input type="hidden" name="javax.faces.ViewState" id="javax.faces.ViewState" value="j_id17">
+</form>
+	
+<!-- Script para criar um textarea com editor HTML -->
+<link rel="stylesheet" media="all" type="text/css" href="mensagemChamado.css">
+
+<script src="/shared/javascript/tiny_mce/tiny_mce.js" type="text/javascript"></script>
+<script type="text/javascript">
+
+
+function selecionarTodas(unidade) {
+	var sufixoId = 'topSelecionada_' + unidade;
+    var checkboxes = document.querySelectorAll('.' + sufixoId);
+   
+    for (var i = 0; i < checkboxes.length; i++) {
+        
+    	 if (!checkboxes[i].disabled) {
+             checkboxes[i].checked = true;
+         }
+    }
+    
+    return false; // Retorna false para evitar que o link execute uma a&#231;&#227;o de navega&#231;&#227;o.
+}
+
+function desmarcarTodas(unidade) {
+	var sufixoId = 'topSelecionada_' + unidade;
+    var checkboxes = document.querySelectorAll('.' + sufixoId);
+    
+    for (var i = 0; i < checkboxes.length; i++) {
+    	 if (!checkboxes[i].disabled) {
+             checkboxes[i].checked = false;
+         }
+    }
+    
+    return false; // Retorna false para evitar que o link execute uma a&#231;&#227;o de navega&#231;&#227;o.
+}
+
+
+	function toggleLinha (indice){
+		var linha = document.getElementsByClassName("linha_"+indice);
+		var imagem = document.getElementById("seta_"+indice);
+		if (imagem.src.indexOf("/baixo.gif") !== -1) {
+			imagem.src = "/sigeduc/img/cima.gif";
+			Array.from(document.getElementsByClassName("linha_"+indice)).forEach((linha) => linha.style.display = "table-row");
+		} else {
+			imagem.src = "/sigeduc/img/baixo.gif";
+			Array.from(document.getElementsByClassName("linha_"+indice)).forEach((linha) => linha.style.display = "none");
+		}
+	}
+</script>
+
+	
+
+
+<div class="clear"> </div>
+
+</div> 
+	<br>
+
+	
+	
+	<div style="width: 80%; text-align: center; margin: 0 auto;">
+		<a href="/sigeduc/verPortalDocente.do">Diário de Classe Digital</a>
+	</div>
+	
+	
+
+	<div id="rodape">
+		<p>	SIGEduc | SERVICE DESK - 0800 095 1414 OPÇÃO 1 - sigeducba-app14.srv14inst1
+		
+		 
+			 - v20261214_1655
+		
+		</p>
+	</div>
+
+
+</div>  
+
+
+
+<!-- MYFACES JAVASCRIPT -->
+
+
+
+
+
+
+<script language="javascript">
+Relogio.init(30);
+</script></body></html>

@@ -1,0 +1,15 @@
+{
+  "name": "automatizador-sigeduc",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Extensão Chrome (Manifest V3) que preenche os conteúdos semanais do SIGEduc a partir de uma planilha .xlsx, sem salvar automaticamente.",
+  "scripts": {
+    "test": "node --test tests/unit/*.test.js",
+    "test:e2e": "node tests/e2e/extensao.e2e.js",
+    "icons": "node scripts/gerar-icones.js",
+    "build": "node scripts/empacotar.js"
+  },
+  "devDependencies": {
+    "jsdom": "^25.0.1"
+  }
+}

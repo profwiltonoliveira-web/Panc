@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Automatizador SIGEduc</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header class="topo">
+    <img src="../icons/icone-48.png" alt="" width="32" height="32">
+    <div>
+      <h1>Automatizador SIGEduc</h1>
+      <p class="sub">Preenchimento assistido do planejamento semanal. A extensão <strong>nunca salva</strong>: você revisa e clica em Gravar no SIGEduc.</p>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Planilha -->
+    <section class="etapa" id="etapa-planilha" aria-labelledby="t1">
+      <h2 id="t1"><span class="num">1</span> Planilha</h2>
+      <label class="arquivo">
+        <input type="file" id="arquivo" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+        <span class="botao secundario">Importar planilha (.xlsx)</span>
+        <span id="nome-arquivo" class="nome-arquivo">Nenhum arquivo carregado</span>
+      </label>
+      <p class="dica">A planilha precisa da aba <b>Planejamento</b> com as colunas Disciplina, Unidade, Semana, Data inicial, Data final e Conteúdo da semana. Ela é lida apenas neste computador.</p>
+      <div id="resumo-planilha" class="caixa oculto" aria-live="polite"></div>
+    </section>
+
+    <!-- 2. Seleção -->
+    <section class="etapa desativada" id="etapa-selecao" aria-labelledby="t2">
+      <h2 id="t2"><span class="num">2</span> Seleção do planejamento</h2>
+      <div class="grade">
+        <label>Disciplina
+          <select id="sel-disciplina" disabled></select>
+        </label>
+        <label>Unidade
+          <select id="sel-unidade" disabled></select>
+        </label>
+        <div class="indicador">
+          <span class="rotulo-ind">Semanas na planilha</span>
+          <span id="qtd-semanas" class="valor-ind">—</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Análise -->
+    <section class="etapa desativada" id="etapa-analise" aria-labelledby="t3">
+      <h2 id="t3"><span class="num">3</span> Análise do SIGEduc</h2>
+      <p class="dica">Abra, nesta aba do Chrome, a tela de conteúdo ministrado da turma e clique em Analisar. A análise só lê a página; nada é alterado.</p>
+      <div class="acoes">
+        <button type="button" id="btn-analisar" class="botao" disabled>Analisar página</button>
+        <button type="button" id="btn-exportar" class="botao secundario" disabled>Exportar relatório técnico (.json)</button>
+      </div>
+      <div id="progresso" class="progresso oculto" role="status" aria-live="polite"><span class="roda"></span><span id="progresso-texto">Analisando…</span></div>
+      <ul id="diagnostico-resumo" class="mensagens"></ul>
+      <details id="diagnostico-completo" class="oculto">
+        <summary>Ver diagnóstico completo</summary>
+        <div id="diagnostico-detalhe"></div>
+      </details>
+    </section>
+
+    <!-- 4. Prévia -->
+    <section class="etapa desativada" id="etapa-previa" aria-labelledby="t4">
+      <h2 id="t4"><span class="num">4</span> Prévia de conferência</h2>
+      <div id="alertas-previa"></div>
+      <div id="contagem-previa" class="chips"></div>
+      <div class="tabela-rolagem">
+        <table id="tabela-previa" class="tabela">
+          <thead>
+            <tr>
+              <th class="col-marca" scope="col"><span class="vh">Preencher</span>✓</th>
+              <th scope="col">Semana</th>
+              <th scope="col">Período (planilha)</th>
+              <th scope="col">Campo localizado</th>
+              <th scope="col">Conteúdo atual</th>
+              <th scope="col">Conteúdo proposto</th>
+              <th scope="col">Situação</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div id="sem-registro" class="caixa discreta oculto"></div>
+    </section>
+
+    <!-- 5. Execução -->
+    <section class="etapa desativada" id="etapa-execucao" aria-labelledby="t5">
+      <h2 id="t5"><span class="num">5</span> Execução</h2>
+      <div id="confirma-disciplina" class="caixa alerta oculto">
+        <label class="check"><input type="checkbox" id="chk-disciplina"> <span id="texto-confirma-disciplina"></span></label>
+      </div>
+      <label class="check"><input type="checkbox" id="chk-expandir" checked> Expandir a unidade na página após preencher (para facilitar a revisão)</label>
+      <label class="check forte"><input type="checkbox" id="chk-autorizo"> Revisei a prévia e autorizo o preenchimento dos <b id="qtd-selecionados">0</b> campo(s) marcado(s).</label>
+      <div class="acoes">
+        <button type="button" id="btn-preencher" class="botao primario" disabled>Preencher campos</button>
+      </div>
+      <div id="relatorio" class="oculto" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <span id="versao"></span> · Os dados da planilha não saem deste computador.
+  </footer>
+
+  <script src="../lib/nucleo.js"></script>
+  <script src="../lib/xlsx.js"></script>
+  <script src="../lib/planilha.js"></script>
+  <script src="../lib/associacao.js"></script>
+  <script src="../lib/diagnostico.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

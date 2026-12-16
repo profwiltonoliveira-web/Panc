@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<!-- Cenário: unidades em <fieldset>/<legend>, IDs dinâmicos sem padrão "conteudo"/"data", 2ª unidade recolhida por classe CSS. -->
+<html><head><title>Planejamento — estrutura com fieldset</title>
+<style>.recolhida > .corpo { display: none; }</style></head>
+<body>
+<h2>Planejamento Pedagógico</h2>
+<table><tr><th>Disciplina:</th><td>MATEMATICA - Turma: 1A (2026.1)</td></tr></table>
+<form id="f" action="/salvar" method="post">
+  <fieldset id="j_idt41">
+    <legend>Unidade I</legend>
+    <div class="corpo">
+      <div class="semana"><label>Período: 03/02/2026 a 06/02/2026</label><textarea id="j_idt41:0:j_idt77" name="j_idt41:0:j_idt77"></textarea></div>
+      <div class="semana"><label>Período: 10/02/2026 a 13/02/2026</label><textarea id="j_idt41:1:j_idt77" name="j_idt41:1:j_idt77">Texto já existente</textarea></div>
+      <div class="semana"><label>Período: 17/02/2026 a 20/02/2026</label><textarea id="j_idt41:2:j_idt77" name="j_idt41:2:j_idt77"></textarea></div>
+    </div>
+  </fieldset>
+  <fieldset id="j_idt90" class="recolhida">
+    <legend>Unidade II</legend>
+    <div class="corpo">
+      <div class="semana"><label>Período: 05/05/2026 a 08/05/2026</label><textarea id="j_idt90:0:j_idt77" name="j_idt90:0:j_idt77"></textarea></div>
+      <div class="semana"><label>Período: 12/05/2026 a 15/05/2026</label><textarea id="j_idt90:1:j_idt77" name="j_idt90:1:j_idt77"></textarea></div>
+    </div>
+  </fieldset>
+  <button type="submit" id="salvar">Salvar</button>
+</form>
+</body></html>
